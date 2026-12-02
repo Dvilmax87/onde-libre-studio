@@ -74,24 +74,24 @@ Supabase › SQL Editor › coller `supabase/tests/cloisonnement_rls.sql` › Ru
 
 ## 2. Recette manuelle de l'interface (premier verrou)
 
-Réalisée par le Product Builder avec les comptes réels, transmise le 02/12/2026. Elle a été faite sur la première version de la grille (9 contrôles, antérieure à l'écran Campagnes). Les contrôles propres à l'écran Campagnes, ajouté hors backlog, restent à faire.
+Réalisée par le Product Builder avec les comptes réels, transmise le 02/12/2026. Elle a été faite sur la première version de la grille (9 contrôles, antérieure à l'écran Campagnes). Les 3 contrôles ajoutés ensuite (Campagnes, synchronisation par Diffusion) ont été vérifiés le même jour.
 
 | # | Compte | Vérification | Résultat | Remarque |
 |---|---|---|---|---|
 | 1 | (aucun) | Sans connexion : seule la page de connexion s'affiche | ✅ | |
 | 2 | (aucun) | Mauvais mot de passe : message « Identifiants incorrects », pas d'accès | ✅ | |
-| 3 | Direction · maxime.darracq@orange.fr | Menus : Pipeline, Invités, Émissions, Pilotage, Équipe | ✅ | Entrée « Campagnes » non vérifiée |
+| 3 | Direction · maxime.darracq@orange.fr | Menus : Pipeline, Invités, Émissions, Pilotage, Équipe | ✅ | Entrée « Campagnes » vérifiée au test 5 |
 | 4 | Direction | Équipe : changer le rôle d'un compte ; son propre rôle est verrouillé | ✅ | |
-| 5 | Direction | Campagnes : créer une campagne et lui rattacher un épisode | ☐ | Écran Campagnes (hors backlog) |
+| 5 | Direction | Campagnes : créer une campagne et lui rattacher un épisode | ✅ | Vérifié le 02/12/2026 |
 | 6-7 | Production · maximedarracq@gmail.com | Pas de Pilotage ni Équipe ; « + Nouvel épisode » visible ; coordonnées invités visibles | ✅ | |
 | 8-9 | Réalisation · maxime@lamarque-energies.fr | Pas de « + Nouvel épisode » ; coordonnées masquées ; statut limité à « Monté » ; sessions modifiables | ✅ | |
 | 10 | Diffusion · maxime@savelite.fr | Sur un épisode « Monté » : seul « Passer à Publié » ; coordonnées masquées | ✅ | |
-| 11 | Diffusion | Émissions : « Synchroniser le flux » visible, « Modifier » absent | ☐ | Non couvert par la grille remplie |
-| 12 | Partenariats · darracq@savelite.fr | Menu Campagnes visible ; voit la campagne créée au test 5 | ☐ | Écran Campagnes (hors backlog) |
+| 11 | Diffusion | Émissions : « Synchroniser le flux » visible, « Modifier » absent | ✅ | Vérifié le 02/12/2026 |
+| 12 | Partenariats · darracq@savelite.fr | Menu Campagnes visible ; voit la campagne créée au test 5 | ✅ | Vérifié le 02/12/2026 |
 | 13 | Partenariats | Aucune action sur les épisodes ; coordonnées masquées ; pas d'enregistrements dans le détail | ✅ | |
 | 14 | Hors Direction | `/pilotage` ou `/equipe` tapé à la main → retour au Pipeline | ✅ | |
 
-**Conclusion : Jalon 3 validé le 02/12/2026** pour le périmètre du PRD (US-12, US-13, US-14) : double verrouillage démontré en base (46/46) et dans l'interface (10/10 contrôles du périmètre PRD). Reste 3 contrôles hors périmètre (5, 11, 12).
+**Conclusion : Jalon 3 validé le 02/12/2026** pour le périmètre du PRD (US-12, US-13, US-14) : double verrouillage démontré en base (46/46) et dans l'interface (14/14 contrôles, écran Campagnes inclus).
 
 ## 3. Configuration Supabase Auth
 - Inscriptions publiques désactivées (fait par le Product Builder le 23/11/2026).

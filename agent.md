@@ -83,6 +83,6 @@ onde-libre-studio/
 - [x] Jalon 1 — Cadrage validé (Épic 1) — 22/11/2026
 - [x] Épic 2 — Base de données (projet Supabase `vldwqnjfaiimshkzeaun`)
 - [x] Jalon 2 — Écrans connectés (Épic 3) — app en ligne 23/11/2026
-- [x] Jalon 3 — Recette sécurité (Épic 4) — validé le 02/12/2026 (base 46/46 + recette UI) ; 3 contrôles hors périmètre restants (Campagnes, synchro Diffusion)
+- [x] Jalon 3 — Recette sécurité (Épic 4) — validé le 02/12/2026 (base 46/46 + recette UI) ; 14/14 contrôles UI
 - [x] Épic 5 — Intégration RSS (api/rss-sync.ts, 13 tests `npm test`)
 - [x] Épic 6 — GitHub, Vercel, documentation technique + guide utilisateur (23/11/2026)
