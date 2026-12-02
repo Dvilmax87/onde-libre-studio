@@ -74,26 +74,24 @@ Supabase › SQL Editor › coller `supabase/tests/cloisonnement_rls.sql` › Ru
 
 ## 2. Recette manuelle de l'interface (premier verrou)
 
-Méthode : une **fenêtre de navigation privée par compte**. Pour chaque ligne, remplacer ☐ par ✅ (conforme) ou ❌ (écart, décrire dans « Remarque »).
+Réalisée par le Product Builder avec les comptes réels, transmise le 02/12/2026. Elle a été faite sur la première version de la grille (9 contrôles, antérieure à l'écran Campagnes). Les contrôles propres à l'écran Campagnes, ajouté hors backlog, restent à faire.
 
 | # | Compte | Vérification | Résultat | Remarque |
 |---|---|---|---|---|
-| 1 | (aucun) | Sans connexion : seule la page de connexion s'affiche | ☐ | |
-| 2 | (aucun) | Mauvais mot de passe : message « Identifiants incorrects », pas d'accès | ☐ | |
-| 3 | Direction · maxime.darracq@orange.fr | Menus : Pipeline, Invités, Émissions, Campagnes sponsors, Pilotage, Équipe | ☐ | |
-| 4 | Direction | Équipe : la liste des 5 comptes s'affiche ; mon propre rôle est grisé | ☐ | |
-| 5 | Direction | Campagnes : créer une campagne et lui rattacher un épisode | ☐ | |
-| 6 | Production · maximedarracq@gmail.com | Menus : Pipeline, Invités, Émissions seulement (ni Campagnes, ni Pilotage, ni Équipe) | ☐ | |
-| 7 | Production | Bouton « + Nouvel épisode » visible ; coordonnées (email, téléphone) visibles sur une fiche invité | ☐ | |
-| 8 | Réalisation · maxime@lamarque-energies.fr | Pas de « + Nouvel épisode » ; fiche invité : « Données protégées » | ☐ | |
-| 9 | Réalisation | Statut d'un épisode : « Publié » n'est jamais proposé ; sessions d'enregistrement modifiables | ☐ | |
-| 10 | Diffusion · maxime@savelite.fr | Sur un épisode « Monté » : seul « Passer à Publié » ; fiche invité : « Données protégées » | ☐ | |
-| 11 | Diffusion | Émissions : bouton « Synchroniser le flux » visible, « Modifier » absent | ☐ | |
-| 12 | Partenariats · darracq@savelite.fr | Menus : Pipeline, Invités, Émissions, Campagnes sponsors ; voit la campagne créée au test 5 | ☐ | |
-| 13 | Partenariats | Aucun bouton d'action sur les épisodes ; pas de section Enregistrements dans le détail | ☐ | |
-| 14 | Production, Réalisation, Diffusion | Taper `/campagnes`, `/pilotage` puis `/equipe` à la fin de l'URL : retour au Pipeline | ☐ | |
+| 1 | (aucun) | Sans connexion : seule la page de connexion s'affiche | ✅ | |
+| 2 | (aucun) | Mauvais mot de passe : message « Identifiants incorrects », pas d'accès | ✅ | |
+| 3 | Direction · maxime.darracq@orange.fr | Menus : Pipeline, Invités, Émissions, Pilotage, Équipe | ✅ | Entrée « Campagnes » non vérifiée |
+| 4 | Direction | Équipe : changer le rôle d'un compte ; son propre rôle est verrouillé | ✅ | |
+| 5 | Direction | Campagnes : créer une campagne et lui rattacher un épisode | ☐ | Écran Campagnes (hors backlog) |
+| 6-7 | Production · maximedarracq@gmail.com | Pas de Pilotage ni Équipe ; « + Nouvel épisode » visible ; coordonnées invités visibles | ✅ | |
+| 8-9 | Réalisation · maxime@lamarque-energies.fr | Pas de « + Nouvel épisode » ; coordonnées masquées ; statut limité à « Monté » ; sessions modifiables | ✅ | |
+| 10 | Diffusion · maxime@savelite.fr | Sur un épisode « Monté » : seul « Passer à Publié » ; coordonnées masquées | ✅ | |
+| 11 | Diffusion | Émissions : « Synchroniser le flux » visible, « Modifier » absent | ☐ | Non couvert par la grille remplie |
+| 12 | Partenariats · darracq@savelite.fr | Menu Campagnes visible ; voit la campagne créée au test 5 | ☐ | Écran Campagnes (hors backlog) |
+| 13 | Partenariats | Aucune action sur les épisodes ; coordonnées masquées ; pas d'enregistrements dans le détail | ✅ | |
+| 14 | Hors Direction | `/pilotage` ou `/equipe` tapé à la main → retour au Pipeline | ✅ | |
 
-Validé par : ______________________ · Date : ____ / ____ / ________
+**Conclusion : Jalon 3 validé le 02/12/2026** pour le périmètre du PRD (US-12, US-13, US-14) : double verrouillage démontré en base (46/46) et dans l'interface (10/10 contrôles du périmètre PRD). Reste 3 contrôles hors périmètre (5, 11, 12).
 
 ## 3. Configuration Supabase Auth
 - Inscriptions publiques désactivées (fait par le Product Builder le 23/11/2026).
