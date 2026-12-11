@@ -25,9 +25,10 @@ Ne plus recopier à la main les informations de mise en ligne. Après publicatio
 
 ## 5. Fonctionnement
 1. L'utilisateur clique « Synchroniser le flux » sur une émission (écran Émissions).
-2. La fonction serveur Vercel `api/rss-sync.ts` télécharge le flux (8 s maximum) avec **le jeton de l'utilisateur** : le RLS s'applique et aucune clé secrète n'est utilisée.
-3. Chaque épisode du flux est rapproché d'un épisode de l'émission **par titre identique**, en ignorant majuscules, accents et ponctuation. Règle validée le 23/11/2026.
-4. Une diffusion « Flux RSS (Apple Podcasts) » est créée ou mise à jour pour chaque épisode rapproché : date, lien, durée, adresse audio, date de synchronisation.
+2. Si l'émission porte un **lien Apple Podcasts**, la fonction interroge l'API Apple (iTunes Lookup) pour obtenir l'adresse du flux qu'Apple lit ; une adresse RSS directe est utilisée telle quelle.
+3. La fonction serveur Vercel `api/rss-sync.ts` télécharge le flux (8 s maximum) avec **le jeton de l'utilisateur** : le RLS s'applique et aucune clé secrète n'est utilisée.
+4. Chaque épisode du flux est rapproché d'un épisode de l'émission **par titre identique**, en ignorant majuscules, accents et ponctuation. Règle validée le 23/11/2026.
+5. Une diffusion « Flux RSS (Apple Podcasts) » est créée ou mise à jour pour chaque épisode rapproché : date, lien, durée, adresse audio, date de synchronisation.
 
 ## 6. Gestion des erreurs (US-17 PRD) — jamais bloquante
 | Cas PRD | Détection | Ce que voit l'utilisateur |
@@ -36,7 +37,9 @@ Ne plus recopier à la main les informations de mise en ligne. Après publicatio
 | 2. Réponse vide / absence de données | Flux sans épisode, aucun épisode rapproché, épisode sans diffusion | « Aucune donnée de diffusion » ; liste des titres du flux sans correspondance ; sur l'épisode : « Aucune donnée de diffusion pour cet épisode » |
 | 3. Format invalide ou incomplet | Contenu non XML, page HTML, pas de `<channel>`, élément sans titre ou date invalide, lien non http | « Flux invalide » ; ou « Synchronisation partielle » avec la liste des éléments ignorés et leur motif, les éléments valides étant conservés |
 
-Preuve : `tests/rss.test.ts`, 13 tests automatisés (`npm test`) couvrant les 3 cas, la règle de rapprochement et le rejet des liens non http.
+Cas propres au lien Apple : API Apple injoignable (indisponible), réponse non JSON ou lien sans identifiant (invalide), émission dont Apple ne publie pas le flux (vide, ex. émissions Radio France).
+
+Preuve : `tests/rss.test.ts`, 18 tests automatisés (`npm test`) couvrant les 3 cas, la règle de rapprochement et le rejet des liens non http.
 
 ## 7. Flux de test
-« L'Esprit public » (France Culture) : `https://radiofrance-podcast.net/podcast09/rss_16119.xml`.
+« Connaissez-vous l'histoire » (Binge Audio), sur Apple Podcasts (id 1280495710) : saisir le lien Apple Podcasts de l'émission. Ancien flux de test, en RSS direct : « L'Esprit public » (France Culture).

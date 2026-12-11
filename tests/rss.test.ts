@@ -1,7 +1,7 @@
 // Tests du connecteur RSS (US-17 PRD) — exécution : npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyserFlux, normaliserTitre, telechargerFlux, ErreurFlux } from '../api/rss-sync.ts';
+import { analyserFlux, normaliserTitre, resoudreFlux, telechargerFlux, ErreurFlux } from '../api/rss-sync.ts';
 
 const flux = (items: string) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Émission</title>${items}</channel></rss>`;
@@ -88,4 +88,29 @@ test('rapprochement : casse, accents et ponctuation ignorés', () => {
                normaliserTitre('de melenchon a glucksmann la bataille des gauches est lancee'));
   assert.equal(normaliserTitre('L’Europe — « et après » ?'), normaliserTitre("l'europe et apres"));
   assert.notEqual(normaliserTitre('Épisode 1'), normaliserTitre('Épisode 2'));
+});
+
+// ---- Lien Apple Podcasts résolu par l'API iTunes Lookup ----
+const apple = 'https://podcasts.apple.com/fr/podcast/connaissez-vous-lhistoire/id1280495710';
+const repond = (corps: string, status = 200) => (async () => new Response(corps, { status })) as unknown as typeof fetch;
+
+test('Apple : le lien est résolu en adresse de flux', async () => {
+  assert.equal(await resoudreFlux(apple, repond('{"results":[{"feedUrl":"https://feeds.exemple.fr/flux.xml"}]}')), 'https://feeds.exemple.fr/flux.xml');
+});
+
+test('Apple : une adresse RSS directe est gardée telle quelle', async () => {
+  assert.equal(await resoudreFlux('https://feeds.exemple.fr/flux.xml', repond('')), 'https://feeds.exemple.fr/flux.xml');
+});
+
+test('Apple VIDE : émission dont Apple ne publie pas le flux', async () => {
+  await assert.rejects(resoudreFlux(apple, repond('{"results":[{"collectionName":"X"}]}')), (e: unknown) => e instanceof ErreurFlux && e.code === 'VIDE');
+});
+
+test('Apple INDISPONIBLE : API injoignable', async () => {
+  await assert.rejects(resoudreFlux(apple, repond('down', 503)), (e: unknown) => e instanceof ErreurFlux && e.code === 'INDISPONIBLE');
+});
+
+test('Apple INVALIDE : réponse non JSON ou lien sans identifiant', async () => {
+  await assert.rejects(resoudreFlux(apple, repond('<html>')), (e: unknown) => e instanceof ErreurFlux && e.code === 'INVALIDE');
+  await assert.rejects(resoudreFlux('https://podcasts.apple.com/fr/podcast/x', repond('')), (e: unknown) => e instanceof ErreurFlux && e.code === 'INVALIDE');
 });

@@ -63,7 +63,7 @@ npm run dev                  # http://localhost:5173
 |---|---|
 | `npm run dev` | Serveur de développement |
 | `npm run build` | Vérification TypeScript + build de production dans `dist/` |
-| `npm test` | Tests du connecteur RSS |
+| `npm test` | Tests du connecteur RSS (18) |
 | `npm run preview` | Sert le build localement |
 
 La fonction `/api/rss-sync` ne tourne pas avec `npm run dev`. Pour la tester localement : `npx vercel dev`, ou tester directement en production.
@@ -123,6 +123,7 @@ Règle d'or : **toute évolution des droits se fait dans les deux couches, en co
 
 Détail et justification : `choix-integration.md`.
 
+- **Source** : champ de l'émission = lien Apple Podcasts (résolu via l'API iTunes Lookup, `resoudreFlux()`) ou adresse RSS directe.
 - **Déclenchement** : bouton « Synchroniser le flux » (écran Émissions), réservé à la Direction et à la Diffusion.
 - **Fonction** : `api/rss-sync.ts`, `POST { emission_id }` avec l'en-tête `Authorization: Bearer <jeton>`.
 - **Rapprochement** : titre de l'épisode du flux = titre de l'épisode dans l'app, après normalisation (minuscules, sans accents ni ponctuation) : `normaliserTitre()`.
@@ -155,7 +156,7 @@ Détail et justification : `choix-integration.md`.
 
 ## 10. Vérifications de non-régression (avant chaque mise en production importante)
 1. `npm run build` : aucune erreur.
-2. `npm test` : 13/13.
+2. `npm test` : 18/18.
 3. `supabase/tests/cloisonnement_rls.sql` : 46/46 `ok = true`.
 4. Supabase › Advisors › Security : aucune alerte nouvelle (2 attendues : `role_courant`, leaked passwords).
 5. Connexion avec un compte de chaque rôle : grille § 2 de `recette-securite.md`.

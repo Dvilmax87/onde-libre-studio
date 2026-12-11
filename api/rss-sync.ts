@@ -110,6 +110,28 @@ export async function telechargerFlux(url: string, fetchImpl: typeof fetch = fet
   }
 }
 
+/**
+ * Lien Apple Podcasts (…/id123456789) → adresse du flux RSS lue par Apple, via l'API iTunes Lookup.
+ * Toute autre adresse est renvoyée telle quelle (flux RSS direct).
+ */
+export async function resoudreFlux(url: string, fetchImpl: typeof fetch = fetch): Promise<string> {
+  let hote: string;
+  try { hote = new URL(url).hostname; } catch { return url; }
+  if (hote !== 'podcasts.apple.com') return url;
+  const id = url.match(/\/id(\d+)/)?.[1];
+  if (!id) throw new ErreurFlux('INVALIDE', 'Lien Apple Podcasts sans identifiant d’émission (…/id123456789).');
+  let reponse: { results?: { feedUrl?: string }[] };
+  try {
+    reponse = JSON.parse(await telechargerFlux(`https://itunes.apple.com/lookup?id=${id}&entity=podcast`, fetchImpl));
+  } catch (e) {
+    if (e instanceof ErreurFlux && e.code === 'INDISPONIBLE') throw new ErreurFlux('INDISPONIBLE', 'L’API Apple Podcasts est injoignable.');
+    throw new ErreurFlux('INVALIDE', 'Réponse invalide de l’API Apple Podcasts.');
+  }
+  const flux = reponse.results?.[0]?.feedUrl;
+  if (!flux) throw new ErreurFlux('VIDE', 'Apple Podcasts ne publie pas l’adresse du flux de cette émission.');
+  return flux;
+}
+
 const json = (corps: unknown, status = 200) =>
   new Response(JSON.stringify(corps), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
@@ -139,7 +161,7 @@ export async function POST(request: Request): Promise<Response> {
 
   let analyse: ResultatAnalyse;
   try {
-    analyse = analyserFlux(await telechargerFlux(emission.rss_url));
+    analyse = analyserFlux(await telechargerFlux(await resoudreFlux(emission.rss_url)));
   } catch (e) {
     const err = e instanceof ErreurFlux ? e : new ErreurFlux('INDISPONIBLE', 'Erreur inattendue lors de la lecture du flux.');
     // 200 : l'erreur est un résultat métier affiché à l'utilisateur, pas une panne de l'application

@@ -110,7 +110,7 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
               {Object.entries(LIB_STATUT_EMISSION).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select></div>
         </div>
-        <div className="champ"><label htmlFor="rss">URL du flux RSS</label><input id="rss" type="url" value={f.rss_url} onChange={e => setF({ ...f, rss_url: e.target.value })} /></div>
+        <div className="champ"><label htmlFor="rss">Lien Apple Podcasts ou URL du flux RSS</label><input id="rss" type="url" value={f.rss_url} onChange={e => setF({ ...f, rss_url: e.target.value })} /></div>
         {erreur && <div className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
