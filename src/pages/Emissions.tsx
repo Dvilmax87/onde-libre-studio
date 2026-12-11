@@ -94,6 +94,13 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
     onEnregistre();
   }
 
+  async function supprimer() {
+    if (!emission || !window.confirm(`Supprimer définitivement l’émission « ${emission.titre} » ?`)) return;
+    const r = await supabase.from('emissions').delete().eq('id', emission.id);
+    if (r.error) return setErreur(r.error.code === '23503' ? 'Impossible : cette émission contient encore des épisodes. Supprimez-les ou archivez l’émission.' : messageErreur(r.error));
+    onEnregistre();
+  }
+
   return (
     <div className="voile" role="dialog" aria-modal="true" aria-labelledby="t-em">
       <form className="modale" onSubmit={soumettre}>
@@ -113,6 +120,7 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
         <div className="champ"><label htmlFor="rss">Lien Apple Podcasts ou URL du flux RSS</label><input id="rss" type="url" value={f.rss_url} onChange={e => setF({ ...f, rss_url: e.target.value })} /></div>
         {erreur && <div className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
+          {emission && <button type="button" className="btn" onClick={supprimer} style={{ marginRight: 'auto', color: 'var(--danger)' }}>Supprimer</button>}
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
           <button type="submit" className="btn btn-primaire">Enregistrer</button>
         </div>
