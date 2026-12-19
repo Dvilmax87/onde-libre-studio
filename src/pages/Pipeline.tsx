@@ -139,7 +139,7 @@ export default function Pipeline() {
                     const nbInv = invitesDe(ep.id).length;
                     return (
                       <article key={ep.id} className={`carte-ep ${ep.id === selId ? 'selection' : ''}`}>
-                        <button className="carte-ep-corps" onClick={() => setSelId(ep.id)}>
+                        <button className="carte-ep-corps" onClick={() => { setSelId(ep.id); document.querySelector('.lateral')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}>
                           <span className="carte-ep-meta">
                             {nomEmission[ep.emission_id]}{ep.numero ? ` · n° ${ep.numero}` : ''}
                           </span>
