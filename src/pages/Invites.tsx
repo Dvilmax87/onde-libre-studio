@@ -21,6 +21,7 @@ export default function Invites() {
   const [parts, setParts] = useState<Participation[]>([]);
   const [q, setQ] = useState('');
   const [selId, setSelId] = useState<string | null>(null);
+  const [ouvert, setOuvert] = useState(false);
   const [edition, setEdition] = useState<Invite | 'nouveau' | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -72,7 +73,7 @@ export default function Invites() {
             {filtres.map(i => {
               const n = histo(i.id).length;
               return (
-                <button key={i.id} onClick={() => setSelId(i.id)}
+                <button key={i.id} onClick={() => { setSelId(i.id); setOuvert(true); }}
                   style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2, minHeight: 44, padding: '10px 12px', borderRadius: 8, border: 'none', textAlign: 'left', cursor: 'pointer', color: 'var(--texte)', background: i.id === selId ? 'var(--accent-pale)' : 'transparent' }}>
                   <span style={{ fontWeight: 600 }}>{nomComplet(i)}</span>
                   <span className="muet" style={{ fontSize: 12 }}>{n === 0 ? 'Aucun épisode' : `${n} épisode${n > 1 ? 's' : ''}`}</span>
@@ -83,7 +84,8 @@ export default function Invites() {
           </div>
         </section>
 
-        <article className="principal carte panneau" aria-label="Fiche invité">
+        <article className={`principal carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Fiche invité">
+          <button className="btn retour" onClick={() => setOuvert(false)}>← Annuaire</button>
           {!sel && <p className="muet" style={{ margin: 0 }}>Aucun invité sélectionné.</p>}
           {sel && (
             <>

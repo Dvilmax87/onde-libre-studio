@@ -37,6 +37,7 @@ export default function Pipeline() {
   const [fEmission, setFEmission] = useState('tous');
   const [fStatut, setFStatut] = useState<'tous' | StatutEpisode>('tous');
   const [selId, setSelId] = useState<string | null>(null);
+  const [ouvert, setOuvert] = useState(false);
   const [modale, setModale] = useState<'creer' | 'editer' | null>(null);
 
   const charger = useCallback(async () => {
@@ -139,7 +140,7 @@ export default function Pipeline() {
                     const nbInv = invitesDe(ep.id).length;
                     return (
                       <article key={ep.id} className={`carte-ep ${ep.id === selId ? 'selection' : ''}`}>
-                        <button className="carte-ep-corps" onClick={() => { setSelId(ep.id); document.querySelector('.lateral')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}>
+                        <button className="carte-ep-corps" onClick={() => { setSelId(ep.id); setOuvert(true); document.querySelector('.lateral')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}>
                           <span className="carte-ep-meta">
                             {nomEmission[ep.emission_id]}{ep.numero ? ` · n° ${ep.numero}` : ''}
                           </span>
@@ -160,7 +161,8 @@ export default function Pipeline() {
           </div>
         </div>
 
-        <aside className="lateral carte panneau" aria-label="Détail de l’épisode">
+        <aside className={`lateral carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Détail de l’épisode">
+          <button className="btn retour" onClick={() => setOuvert(false)}>← Pipeline</button>
           {!sel && <p className="muet" style={{ margin: 0 }}>Sélectionnez un épisode pour voir son détail.</p>}
           {sel && (
             <>

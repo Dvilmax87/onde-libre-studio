@@ -22,6 +22,7 @@ export default function Campagnes() {
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const [emissions, setEmissions] = useState<Emission[]>([]);
   const [selId, setSelId] = useState<string | null>(null);
+  const [ouvert, setOuvert] = useState(false);
   const [edition, setEdition] = useState<Campagne | 'nouveau' | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -70,7 +71,7 @@ export default function Campagnes() {
           {campagnes.map(c => {
             const n = episodesDe(c.id).length;
             return (
-              <button key={c.id} onClick={() => setSelId(c.id)}
+              <button key={c.id} onClick={() => { setSelId(c.id); setOuvert(true); }}
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2, minHeight: 44, padding: '10px 12px', borderRadius: 8, border: 'none', textAlign: 'left', cursor: 'pointer', color: 'var(--texte)', background: c.id === selId ? 'var(--accent-pale)' : 'transparent' }}>
                 <span style={{ fontWeight: 600 }}>{c.annonceur}</span>
                 <span className="muet" style={{ fontSize: 12 }}>{periode(c)} · {n} épisode{n > 1 ? 's' : ''}</span>
@@ -79,7 +80,8 @@ export default function Campagnes() {
           })}
         </section>
 
-        <article className="principal carte panneau" aria-label="Fiche campagne">
+        <article className={`principal carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Fiche campagne">
+          <button className="btn retour" onClick={() => setOuvert(false)}>← Campagnes</button>
           {!sel && <p className="muet" style={{ margin: 0 }}>Sélectionnez ou créez une campagne.</p>}
           {sel && (
             <>
