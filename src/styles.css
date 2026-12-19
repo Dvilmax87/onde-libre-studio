@@ -67,7 +67,7 @@ input[type="checkbox"] { min-height: 0; accent-color: var(--accent); width: 18px
 .alerte { padding: 10px 12px; border-radius: 10px; background: var(--alerte-fond); color: var(--alerte-texte); border: 1px solid var(--alerte-bord); font-size: 13px; }
 .info { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); color: var(--texte-2); font-size: 13px; }
 .muet { color: var(--texte-3); font-size: 13px; }
-.table-boite { overflow-x: auto; border: 1px solid var(--bordure-forte); border-radius: 12px; background: var(--surface); }
+.table-boite { position: relative; overflow-x: auto; border: 1px solid var(--bordure-forte); border-radius: 12px; background: var(--surface); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { text-align: left; padding: 10px 14px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--texte-3); background: var(--nav); }
 td { padding: 10px 14px; border-top: 1px solid var(--bordure); }
