@@ -6,8 +6,8 @@
   --bordure: #22252E; --bordure-forte: #2A2E38;
   --texte: #F3EEE6; --texte-2: #D8D2C8; --texte-3: #B4B0A8;
   --accent: #FFB347; --accent-fonce: #FFD08A; --accent-pale: #22190E; --sur-accent: #1A1206;
-  --alerte-fond: #3A140C; --alerte-texte: #FF9B82; --alerte-bord: #5A2418; --danger: #FF9B82;
-  --succes: #7BE0B5;
+  --alerte-fond: #3A140C; --alerte-texte: #FF9B82; --alerte-bord: #5A2418;
+  --succes: #7BE0B5; --succes-fond: #0F2A20; --succes-bord: #24513F; --accent-bord: #5C4523; --champ-bord: #626875;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --titre: 'Bricolage Grotesque', Inter, sans-serif;
   --rayon: 16px;
@@ -46,11 +46,11 @@ code { font-family: var(--mono); }
 .btn:hover { border-color: var(--accent); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn-primaire { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 700; }
-.btn-doux { background: var(--accent-pale); border-color: #5C4523; color: var(--accent-fonce); font-size: 13px; }
+.btn-doux { background: var(--accent-pale); border-color: var(--accent-bord); color: var(--accent-fonce); font-size: 13px; }
 .btn-lien { border: none; background: none; color: var(--accent); cursor: pointer; padding: 0; min-height: 0; font-weight: 600; }
 .champ { display: flex; flex-direction: column; gap: 6px; }
 .champ label { font-size: 13px; font-weight: 600; color: var(--texte-2); }
-input, select, textarea { min-height: 44px; padding: 8px 12px; border: 1px solid var(--bordure-forte); border-radius: 10px; color: var(--texte); background: var(--nav); }
+input, select, textarea { min-height: 44px; padding: 8px 12px; border: 1px solid var(--champ-bord); border-radius: 10px; color: var(--texte); background: var(--nav); }
 input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 input[type="checkbox"] { min-height: 0; accent-color: var(--accent); width: 18px; height: 18px; }
 .champ textarea { min-height: 80px; resize: vertical; }
@@ -61,8 +61,8 @@ input[type="checkbox"] { min-height: 0; accent-color: var(--accent); width: 18px
 .pastille { min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--bordure-forte); background: var(--surface); color: var(--texte-2); }
 .pastille[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
 .chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; font-weight: 600; white-space: nowrap; background: var(--surface-2); color: var(--texte-2); border: 1px solid var(--bordure-forte); }
-.chip-invite_confirme, .chip-enregistre, .chip-monte { color: var(--accent-fonce); border-color: #5C4523; background: var(--accent-pale); }
-.chip-publie { color: var(--succes); border-color: #24513F; background: #0F2A20; }
+.chip-invite_confirme, .chip-enregistre, .chip-monte { color: var(--accent-fonce); border-color: var(--accent-bord); background: var(--accent-pale); }
+.chip-publie { color: var(--succes); border-color: var(--succes-bord); background: var(--succes-fond); }
 .chip-blocage { background: var(--alerte-fond); color: var(--alerte-texte); border-color: var(--alerte-bord); }
 .alerte { padding: 10px 12px; border-radius: 10px; background: var(--alerte-fond); color: var(--alerte-texte); border: 1px solid var(--alerte-bord); font-size: 13px; }
 .info { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); color: var(--texte-2); font-size: 13px; }

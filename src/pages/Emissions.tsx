@@ -120,7 +120,7 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
         <div className="champ"><label htmlFor="rss">Lien Apple Podcasts ou URL du flux RSS</label><input id="rss" type="url" value={f.rss_url} onChange={e => setF({ ...f, rss_url: e.target.value })} /></div>
         {erreur && <div className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
-          {emission && <button type="button" className="btn" onClick={supprimer} style={{ marginRight: 'auto', color: 'var(--danger)' }}>Supprimer</button>}
+          {emission && <button type="button" className="btn" onClick={supprimer} style={{ marginRight: 'auto', color: 'var(--alerte-texte)' }}>Supprimer</button>}
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
           <button type="submit" className="btn btn-primaire">Enregistrer</button>
         </div>

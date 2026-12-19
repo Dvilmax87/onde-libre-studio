@@ -3,8 +3,8 @@ import { TITRE_CODE, TONALITE } from '../lib/rss';
 import { fmtDate } from '../lib/domaine';
 
 const STYLES = {
-  succes: { background: '#0F2A20', color: 'var(--succes)', border: '1px solid #24513F' },
-  attention: { background: 'var(--accent-pale)', color: 'var(--accent-fonce)', border: '1px solid #5C4523' },
+  succes: { background: 'var(--succes-fond)', color: 'var(--succes)', border: '1px solid var(--succes-bord)' },
+  attention: { background: 'var(--accent-pale)', color: 'var(--accent-fonce)', border: '1px solid var(--accent-bord)' },
   erreur: { background: 'var(--alerte-fond)', color: 'var(--alerte-texte)', border: '1px solid var(--alerte-bord)' },
 };
 

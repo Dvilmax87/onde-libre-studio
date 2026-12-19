@@ -119,7 +119,7 @@ export default function Pipeline() {
       )}
 
       <div className="disposition">
-        <div className="principal kanban-boite">
+        <div className="principal">
           <div className="kanban">
             {colonnes.map(s => {
               const cartes = filtres.filter(e => e.statut === s);
