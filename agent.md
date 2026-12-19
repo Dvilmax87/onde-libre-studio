@@ -76,6 +76,7 @@ onde-libre-studio/
 | 23/11/2026 | Ajout écran Campagnes sponsors (hors backlog, champs V1 PRD), tous épisodes rattachables |
 | 11/12/2026 | Intégration : lien Apple Podcasts résolu via API iTunes Lookup (en plus du RSS direct) ; émission de test Binge Audio |
 | 11/12/2026 | Émissions : suppression ajoutée pour la Direction (refusée si l’émission a encore des épisodes) |
+| 19/12/2026 | US-23 responsive : barre d’onglets mobile, rail tablette, détail plein écran ; recette auto 18/18 (docs/recette-responsive.md) |
 | 25/11/2026 | Direction visuelle A « On Air » (thème sombre, ambre, menu à icônes, pipeline en pistes + vumètre) |
 | 23/11/2026 | RSS : rapprochement épisode ↔ flux par titre normalisé ; fonction sans clé secrète (jeton utilisateur + RLS) |
 | 23/11/2026 | Déployé : https://onde-libre-studio-7rhg.vercel.app (dépôt GitHub Dvilmax87/onde-libre-studio) |
