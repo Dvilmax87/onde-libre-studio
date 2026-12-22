@@ -55,7 +55,7 @@ export default function Layout() {
           <button className="btn" style={{ marginTop: 8, alignSelf: 'flex-start' }} onClick={deconnexion}>Se déconnecter</button>
         </div>
       </nav>
-      <main id="contenu" tabIndex={-1} className="contenu"><Outlet /><footer className="pied-page"><a href="/accessibilite">Accessibilité : partiellement conforme</a></footer></main>
+      <main id="contenu" tabIndex={-1} className="contenu"><Outlet /></main>
     </div>
   );
 }

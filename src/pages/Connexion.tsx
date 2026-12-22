@@ -39,7 +39,7 @@ export default function Connexion() {
           <button className="btn btn-primaire" type="submit" disabled={envoi}>{envoi ? 'Connexion…' : 'Se connecter'}</button>
         </form>
         <p className="muet" style={{ margin: 0, paddingTop: 16, borderTop: '1px solid var(--bordure)', textAlign: 'center', fontSize: 12 }}>
-          Pas de compte ? Les accès sont créés par la Direction. Les écrans et actions affichés dépendent de votre rôle.<br /><a href="/accessibilite">Accessibilité : partiellement conforme</a>
+          Pas de compte ? Les accès sont créés par la Direction. Les écrans et actions affichés dépendent de votre rôle.
         </p>
       </main>
     </div>
