@@ -51,3 +51,4 @@ Stack : React + Vite + TypeScript · Supabase (Postgres, Auth, RLS) · Vercel (+
 | 21 | `docs/guide-utilisateur.md` |
 | + | Écran Campagnes sponsors (pôle Partenariats, hors backlog, ajouté le 23/11/2026) |
 | US-23 | Utilisation sur tablette et mobile (barre d’onglets, rail, détail plein écran) — `docs/recette-responsive.md` |
+| US-24 | Accessibilité RGAA 4.1.2 (proposition sur le canvas de maquettes, rangée « Proposition RGAA ») |
