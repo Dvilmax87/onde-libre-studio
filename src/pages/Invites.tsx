@@ -107,7 +107,7 @@ export default function Invites() {
               </div>
               <h3>Historique des participations</h3>
               <div className="table-boite">
-                <table style={{ minWidth: 520 }}>
+                <table style={{ minWidth: 520 }}><caption className="sr">Historique des participations de {nomComplet(sel)}</caption>
                   <thead><tr><th scope="col">Émission</th><th scope="col">Épisode</th><th scope="col">Statut</th><th scope="col">Publication</th></tr></thead>
                   <tbody>
                     {histo(sel.id).map(ep => (

@@ -72,7 +72,7 @@ export default function Pilotage() {
         <section className="principal carte panneau" aria-labelledby="t-bl">
           <h2 id="t-bl">Points de blocage</h2>
           <div className="table-boite">
-            <table style={{ minWidth: 560 }}>
+            <table style={{ minWidth: 560 }}><caption className="sr">Points de blocage</caption>
               <thead><tr><th scope="col">Épisode</th><th scope="col">Statut</th><th scope="col">Motif</th><th scope="col">Depuis</th></tr></thead>
               <tbody>
                 {blocages.map((b, i) => {
@@ -108,7 +108,7 @@ export default function Pilotage() {
         <section className="lateral carte panneau" aria-labelledby="t-em">
           <h2 id="t-em">Par émission</h2>
           <div className="table-boite">
-            <table>
+            <table><caption className="sr">Épisodes par émission</caption>
               <thead><tr><th scope="col">Émission</th><th scope="col">Statut</th><th scope="col" style={{ textAlign: 'right' }}>En cours</th><th scope="col" style={{ textAlign: 'right' }}>Publiés</th></tr></thead>
               <tbody>
                 {emissions.map(em => (

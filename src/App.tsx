@@ -10,6 +10,7 @@ import Emissions from './pages/Emissions';
 import Pilotage from './pages/Pilotage';
 import Equipe from './pages/Equipe';
 import Campagnes from './pages/Campagnes';
+import Accessibilite from './pages/Accessibilite';
 
 export default function App() {
   const { pret, session, profil, init, deconnexion } = useSession();
@@ -30,6 +31,7 @@ export default function App() {
       </div>
     );
   }
+  if (location.pathname === '/accessibilite') return <Accessibilite />;
   if (!pret) return <p className="muet" style={{ padding: 32 }}>Chargement…</p>;
   if (!session) return <Connexion />;
   if (!profil?.role) {

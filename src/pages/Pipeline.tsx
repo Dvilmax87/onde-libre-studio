@@ -212,7 +212,7 @@ export default function Pipeline() {
                   <div key={d.id} style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 10, border: '1px solid var(--bordure)', borderRadius: 8, fontSize: 13 }}>
                     <strong>{d.plateforme}</strong>
                     <span className="muet">Publié le {fmtDate(d.date_publication, true)}{d.indicateurs?.duree ? ` · durée ${d.indicateurs.duree}` : ''}</span>
-                    {d.lien && <a href={d.lien} target="_blank" rel="noopener noreferrer">Écouter / voir la publication</a>}
+                    {d.lien && <a href={d.lien} target="_blank" rel="noopener noreferrer">Écouter / voir la publication <span className="sr">(nouvelle fenêtre)</span><span aria-hidden="true">↗</span></a>}
                     {d.synchronise_le && <span className="muet" style={{ fontSize: 12 }}>Données RSS synchronisées le {fmtDate(d.synchronise_le, true)}</span>}
                   </div>
                 ))}

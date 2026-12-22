@@ -98,7 +98,7 @@ export default function Campagnes() {
               <Bloc titre="Données réservées (confidentiel)">{sel.donnees_reservees || '—'}</Bloc>
               <h3>Épisodes rattachés</h3>
               <div className="table-boite">
-                <table style={{ minWidth: 520 }}>
+                <table style={{ minWidth: 520 }}><caption className="sr">Épisodes rattachés à la campagne {sel.annonceur}</caption>
                   <thead><tr><th scope="col">Épisode</th><th scope="col">Statut</th><th scope="col">Publication</th></tr></thead>
                   <tbody>
                     {episodesDe(sel.id).map(e => (

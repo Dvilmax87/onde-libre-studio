@@ -29,17 +29,17 @@ export default function Connexion() {
         <form onSubmit={soumettre} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div className="champ">
             <label htmlFor="email">Adresse email</label>
-            <input id="email" type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} />
+            <input id="email" type="email" autoComplete="username" required aria-invalid={!!erreur || undefined} aria-describedby={erreur ? 'err-connexion' : undefined} value={email} onChange={e => setEmail(e.target.value)} />
           </div>
           <div className="champ">
             <label htmlFor="mdp">Mot de passe</label>
-            <input id="mdp" type="password" autoComplete="current-password" required value={mdp} onChange={e => setMdp(e.target.value)} />
+            <input id="mdp" type="password" autoComplete="current-password" required aria-invalid={!!erreur || undefined} aria-describedby={erreur ? 'err-connexion' : undefined} value={mdp} onChange={e => setMdp(e.target.value)} />
           </div>
-          {erreur && <div className="alerte" role="alert">{erreur}</div>}
+          {erreur && <div id="err-connexion" className="alerte" role="alert">{erreur}</div>}
           <button className="btn btn-primaire" type="submit" disabled={envoi}>{envoi ? 'Connexion…' : 'Se connecter'}</button>
         </form>
         <p className="muet" style={{ margin: 0, paddingTop: 16, borderTop: '1px solid var(--bordure)', textAlign: 'center', fontSize: 12 }}>
-          Pas de compte ? Les accès sont créés par la Direction. Les écrans et actions affichés dépendent de votre rôle.
+          Pas de compte ? Les accès sont créés par la Direction. Les écrans et actions affichés dépendent de votre rôle.<br /><a href="/accessibilite">Accessibilité : partiellement conforme</a>
         </p>
       </main>
     </div>

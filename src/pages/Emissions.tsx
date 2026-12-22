@@ -46,7 +46,7 @@ export default function Emissions() {
         </div>
       )}
       <div className="table-boite" >
-        <table style={{ minWidth: 640 }}>
+        <table style={{ minWidth: 640 }}><caption className="sr">Liste des émissions</caption>
           <thead><tr><th scope="col">Titre</th><th scope="col">Thématique</th><th scope="col">Type</th><th scope="col">Statut</th><th scope="col">Flux RSS</th>{(gere || peutSync) && <th scope="col"><span className="sr">Actions</span></th>}</tr></thead>
           <tbody>
             {liste.map(e => (
