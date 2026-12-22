@@ -36,7 +36,7 @@ export default function Layout() {
 
   // Un titre de page par écran (RGAA 8.6)
   const { pathname } = useLocation();
-  const page = liens.find(l => l.to === pathname)?.label;
+  const page = { '/': 'Pipeline des épisodes', '/campagnes': 'Campagnes sponsors', '/pilotage': 'Pilotage du studio' }[pathname] ?? liens.find(l => l.to === pathname)?.label;
   useEffect(() => { document.title = `${page ? `${page} — ` : ''}Onde Libre Studio`; }, [page]);
 
   return (
