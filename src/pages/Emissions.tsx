@@ -7,6 +7,7 @@ import type { Emission, StatutEmission, TypeEmission } from '../lib/domaine';
 import { synchroniserEmission } from '../lib/rss';
 import type { ResultatSync } from '../lib/rss';
 import ResultatSynchro from '../components/ResultatSynchro';
+import { useModale } from '../lib/accessibilite';
 
 export default function Emissions() {
   const role = useRole();
@@ -77,6 +78,7 @@ export default function Emissions() {
 }
 
 function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emission | null; onFermer: () => void; onEnregistre: () => void }) {
+  const { ref, onCancel, invalide } = useModale(onFermer);
   const [f, setF] = useState({
     titre: emission?.titre ?? '', thematique: emission?.thematique ?? '',
     type: (emission?.type ?? 'originale') as TypeEmission, statut: (emission?.statut ?? 'en_projet') as StatutEmission,
@@ -86,8 +88,8 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
 
   async function soumettre(e: FormEvent) {
     e.preventDefault();
-    if (!f.titre.trim()) return setErreur('Le titre est obligatoire.');
-    if (f.rss_url && !/^https?:\/\//i.test(f.rss_url.trim())) return setErreur('L’URL du flux RSS doit commencer par http:// ou https://');
+    if (!f.titre.trim()) { invalide('t'); return setErreur('Erreur : saisissez le titre de l’émission.'); };
+    if (f.rss_url && !/^https?:\/\//i.test(f.rss_url.trim())) { invalide('rss'); return setErreur('Erreur : le lien doit commencer par http:// ou https://'); };
     const ligne = { titre: f.titre.trim(), thematique: f.thematique.trim() || null, type: f.type, statut: f.statut, rss_url: f.rss_url.trim() || null };
     const r = emission ? await supabase.from('emissions').update(ligne).eq('id', emission.id) : await supabase.from('emissions').insert(ligne);
     if (r.error) return setErreur(messageErreur(r.error));
@@ -102,9 +104,10 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
   }
 
   return (
-    <div className="voile" role="dialog" aria-modal="true" aria-labelledby="t-em">
+    <dialog ref={ref} onCancel={onCancel} className="voile" aria-labelledby="t-em">
       <form className="modale" onSubmit={soumettre}>
         <h2 id="t-em">{emission ? 'Modifier l’émission' : 'Nouvelle émission'}</h2>
+        <p className="muet" style={{ margin: 0 }}>Les champs suivis d’un astérisque (*) sont obligatoires.</p>
         <div className="champ"><label htmlFor="t">Titre *</label><input id="t" value={f.titre} onChange={e => setF({ ...f, titre: e.target.value })} /></div>
         <div className="champ"><label htmlFor="th">Thématique</label><input id="th" value={f.thematique} onChange={e => setF({ ...f, thematique: e.target.value })} /></div>
         <div className="grille-2">
@@ -118,13 +121,13 @@ function EmissionModal({ emission, onFermer, onEnregistre }: { emission: Emissio
             </select></div>
         </div>
         <div className="champ"><label htmlFor="rss">Lien Apple Podcasts ou URL du flux RSS</label><input id="rss" type="url" value={f.rss_url} onChange={e => setF({ ...f, rss_url: e.target.value })} /></div>
-        {erreur && <div className="alerte" role="alert">{erreur}</div>}
+        {erreur && <div id="err-modale" className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
           {emission && <button type="button" className="btn" onClick={supprimer} style={{ marginRight: 'auto', color: 'var(--alerte-texte)' }}>Supprimer</button>}
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
           <button type="submit" className="btn btn-primaire">Enregistrer</button>
         </div>
       </form>
-    </div>
+    </dialog>
   );
 }

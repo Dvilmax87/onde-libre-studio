@@ -5,6 +5,7 @@ import { supabase, messageErreur } from '../lib/supabase';
 import { useRole } from '../store/session';
 import { LIB_STATUT_EPISODE, fmtDate, peut } from '../lib/domaine';
 import type { Emission, Episode } from '../lib/domaine';
+import { useDetailPleinEcran, useModale } from '../lib/accessibilite';
 
 // PRD §3.2 / §2 — Campagnes sponsors : Direction + Partenariats (le RLS bloque tous les autres rôles).
 // Champs V1 strictement ceux du PRD : annonceur, périmètre, période, données réservées, épisodes rattachés.
@@ -23,6 +24,7 @@ export default function Campagnes() {
   const [emissions, setEmissions] = useState<Emission[]>([]);
   const [selId, setSelId] = useState<string | null>(null);
   const [ouvert, setOuvert] = useState(false);
+  const refDetail = useDetailPleinEcran(ouvert, setOuvert);
   const [edition, setEdition] = useState<Campagne | 'nouveau' | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -80,7 +82,7 @@ export default function Campagnes() {
           })}
         </section>
 
-        <article className={`principal carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Fiche campagne">
+        <article ref={refDetail} className={`principal carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Fiche campagne">
           <button className="btn retour" onClick={() => setOuvert(false)}>← Campagnes</button>
           {!sel && <p className="muet" style={{ margin: 0 }}>Sélectionnez ou créez une campagne.</p>}
           {sel && (
@@ -142,6 +144,7 @@ function CampagneModal({ campagne, lies, episodes, libEp, peutSupprimer, onFerme
   campagne: Campagne | null; lies: string[]; episodes: Episode[]; libEp: (e: Episode) => string;
   peutSupprimer: boolean; onFermer: () => void; onEnregistre: (id?: string) => void;
 }) {
+  const { ref, onCancel, invalide } = useModale(onFermer);
   const [f, setF] = useState({
     annonceur: campagne?.annonceur ?? '', perimetre: campagne?.perimetre ?? '',
     date_debut: campagne?.date_debut ?? '', date_fin: campagne?.date_fin ?? '',
@@ -156,8 +159,8 @@ function CampagneModal({ campagne, lies, episodes, libEp, peutSupprimer, onFerme
   async function soumettre(e: FormEvent) {
     e.preventDefault();
     setErreur(null);
-    if (!f.annonceur.trim()) return setErreur('L’annonceur est obligatoire.');
-    if (f.date_debut && f.date_fin && f.date_fin < f.date_debut) return setErreur('La date de fin doit être postérieure à la date de début.');
+    if (!f.annonceur.trim()) { invalide('an'); return setErreur('Erreur : saisissez le nom de l’annonceur.'); };
+    if (f.date_debut && f.date_fin && f.date_fin < f.date_debut) { invalide('df'); return setErreur('Erreur : la date de fin doit suivre la date de début.'); };
     setEnvoi(true);
     const ligne = { annonceur: f.annonceur.trim(), perimetre: vide(f.perimetre), date_debut: f.date_debut || null, date_fin: f.date_fin || null, donnees_reservees: vide(f.donnees_reservees) };
     const r = campagne
@@ -190,9 +193,10 @@ function CampagneModal({ campagne, lies, episodes, libEp, peutSupprimer, onFerme
   const visibles = episodes.filter(e => !t || libEp(e).toLowerCase().includes(t));
 
   return (
-    <div className="voile" role="dialog" aria-modal="true" aria-labelledby="t-camp">
+    <dialog ref={ref} onCancel={onCancel} className="voile" aria-labelledby="t-camp">
       <form className="modale" onSubmit={soumettre}>
         <h2 id="t-camp">{campagne ? 'Modifier la campagne' : 'Nouvelle campagne'}</h2>
+        <p className="muet" style={{ margin: 0 }}>Les champs suivis d’un astérisque (*) sont obligatoires.</p>
         <div className="champ"><label htmlFor="an">Annonceur *</label><input id="an" value={f.annonceur} onChange={e => setF({ ...f, annonceur: e.target.value })} /></div>
         <div className="champ"><label htmlFor="pe">Périmètre de la campagne</label><textarea id="pe" value={f.perimetre} onChange={e => setF({ ...f, perimetre: e.target.value })} /></div>
         <div className="grille-2">
@@ -217,13 +221,13 @@ function CampagneModal({ campagne, lies, episodes, libEp, peutSupprimer, onFerme
             {visibles.length === 0 && <p className="muet" style={{ margin: 0 }}>Aucun épisode.</p>}
           </div>
         </fieldset>
-        {erreur && <div className="alerte" role="alert">{erreur}</div>}
+        {erreur && <div id="err-modale" className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
           {campagne && peutSupprimer && <button type="button" className="btn" style={{ marginRight: 'auto', color: 'var(--alerte-texte)' }} onClick={supprimer}>Supprimer</button>}
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
           <button type="submit" className="btn btn-primaire" disabled={envoi}>{envoi ? 'Enregistrement…' : 'Enregistrer'}</button>
         </div>
       </form>
-    </div>
+    </dialog>
   );
 }

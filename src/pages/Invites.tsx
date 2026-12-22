@@ -4,6 +4,7 @@ import { supabase, messageErreur } from '../lib/supabase';
 import { useRole } from '../store/session';
 import { LIB_STATUT_EPISODE, fmtDate, peut } from '../lib/domaine';
 import type { Coordonnees, Invite, StatutEpisode } from '../lib/domaine';
+import { useDetailPleinEcran, useModale } from '../lib/accessibilite';
 
 interface Participation {
   invite_id: string;
@@ -22,6 +23,7 @@ export default function Invites() {
   const [q, setQ] = useState('');
   const [selId, setSelId] = useState<string | null>(null);
   const [ouvert, setOuvert] = useState(false);
+  const refDetail = useDetailPleinEcran(ouvert, setOuvert);
   const [edition, setEdition] = useState<Invite | 'nouveau' | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -84,7 +86,7 @@ export default function Invites() {
           </div>
         </section>
 
-        <article className={`principal carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Fiche invité">
+        <article ref={refDetail} className={`principal carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Fiche invité">
           <button className="btn retour" onClick={() => setOuvert(false)}>← Annuaire</button>
           {!sel && <p className="muet" style={{ margin: 0 }}>Aucun invité sélectionné.</p>}
           {sel && (
@@ -148,6 +150,7 @@ function Bloc({ titre, children }: { titre: string; children: ReactNode }) {
 function InviteModal({ invite, coord, peutSupprimer, onFermer, onEnregistre }: {
   invite: Invite | null; coord?: Coordonnees; peutSupprimer: boolean; onFermer: () => void; onEnregistre: (id?: string) => void;
 }) {
+  const { ref, onCancel, invalide } = useModale(onFermer);
   const [f, setF] = useState({
     prenom: invite?.prenom ?? '', nom: invite?.nom ?? '', biographie: invite?.biographie ?? '',
     modalites_contact: invite?.modalites_contact ?? '', notes: invite?.notes ?? '',
@@ -159,8 +162,8 @@ function InviteModal({ invite, coord, peutSupprimer, onFermer, onEnregistre }: {
 
   async function soumettre(e: FormEvent) {
     e.preventDefault();
-    if (!f.nom.trim()) return setErreur('Le nom est obligatoire.');
-    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setErreur('Adresse email invalide.');
+    if (!f.nom.trim()) { invalide('nom'); return setErreur('Erreur : saisissez le nom de l’invité.'); };
+    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) { invalide('email'); return setErreur('Erreur : adresse email invalide, par exemple nom@domaine.fr.'); };
     const ligne = { prenom: vide(f.prenom), nom: f.nom.trim(), biographie: vide(f.biographie), modalites_contact: vide(f.modalites_contact), notes: vide(f.notes) };
     const r = invite
       ? await supabase.from('invites').update(ligne).eq('id', invite.id).select('id').single()
@@ -183,9 +186,10 @@ function InviteModal({ invite, coord, peutSupprimer, onFermer, onEnregistre }: {
     ['prenom', 'Prénom'], ['nom', 'Nom *'], ['email', 'Email'], ['telephone', 'Téléphone'],
   ];
   return (
-    <div className="voile" role="dialog" aria-modal="true" aria-labelledby="t-inv">
+    <dialog ref={ref} onCancel={onCancel} className="voile" aria-labelledby="t-inv">
       <form className="modale" onSubmit={soumettre}>
         <h2 id="t-inv">{invite ? 'Modifier la fiche' : 'Nouvel invité'}</h2>
+        <p className="muet" style={{ margin: 0 }}>Les champs suivis d’un astérisque (*) sont obligatoires.</p>
         <div className="grille-2">
           {champs.map(([k, l]) => (
             <div className="champ" key={k}><label htmlFor={k}>{l}</label>
@@ -195,13 +199,13 @@ function InviteModal({ invite, coord, peutSupprimer, onFermer, onEnregistre }: {
         <div className="champ"><label htmlFor="bio">Biographie</label><textarea id="bio" value={f.biographie} onChange={e => maj('biographie', e.target.value)} /></div>
         <div className="champ"><label htmlFor="mc">Modalités de prise de contact</label><textarea id="mc" value={f.modalites_contact} onChange={e => maj('modalites_contact', e.target.value)} /></div>
         <div className="champ"><label htmlFor="no">Notes</label><textarea id="no" value={f.notes} onChange={e => maj('notes', e.target.value)} /></div>
-        {erreur && <div className="alerte" role="alert">{erreur}</div>}
+        {erreur && <div id="err-modale" className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
           {invite && peutSupprimer && <button type="button" className="btn" style={{ marginRight: 'auto', color: 'var(--alerte-texte)' }} onClick={supprimer}>Supprimer</button>}
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
           <button type="submit" className="btn btn-primaire">Enregistrer</button>
         </div>
       </form>
-    </div>
+    </dialog>
   );
 }

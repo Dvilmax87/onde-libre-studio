@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { supabase, messageErreur } from '../lib/supabase';
 import { DATES_EPISODE, LIB_STATUT_EPISODE, STATUTS_EPISODE, depuisInput, versInput } from '../lib/domaine';
 import type { Emission, Episode, Invite, StatutEpisode } from '../lib/domaine';
+import { useModale } from '../lib/accessibilite';
 
 interface Props {
   episode: Episode | null;           // null = création
@@ -17,6 +18,7 @@ interface Props {
 type Form = Record<string, string>;
 
 export default function EpisodeModal({ episode, invitesLies, emissions, invites, peutSupprimer, onFermer, onEnregistre }: Props) {
+  const { ref, onCancel, invalide } = useModale(onFermer);
   const [f, setF] = useState<Form>(() => {
     const base: Form = {
       emission_id: episode?.emission_id ?? emissions[0]?.id ?? '',
@@ -36,10 +38,10 @@ export default function EpisodeModal({ episode, invitesLies, emissions, invites,
   async function soumettre(e: FormEvent) {
     e.preventDefault();
     setErreur(null);
-    if (!f.titre.trim()) return setErreur('Le titre est obligatoire.');
-    if (!f.emission_id) return setErreur('Choisissez une émission.');
+    if (!f.titre.trim()) { invalide('ti'); return setErreur('Erreur : saisissez le titre de l’épisode.'); };
+    if (!f.emission_id) { invalide('em'); return setErreur('Erreur : choisissez une émission.'); };
     const numero = f.numero ? Number(f.numero) : null;
-    if (numero !== null && (!Number.isInteger(numero) || numero <= 0)) return setErreur('Le numéro doit être un entier positif.');
+    if (numero !== null && (!Number.isInteger(numero) || numero <= 0)) { invalide('num'); return setErreur('Erreur : le numéro doit être un entier positif.'); };
     setEnvoi(true);
     const ligne: Record<string, unknown> = {
       emission_id: f.emission_id, titre: f.titre.trim(), resume: f.resume.trim() || null,
@@ -76,9 +78,10 @@ export default function EpisodeModal({ episode, invitesLies, emissions, invites,
   }
 
   return (
-    <div className="voile" role="dialog" aria-modal="true" aria-labelledby="titre-modale">
+    <dialog ref={ref} onCancel={onCancel} className="voile" aria-labelledby="titre-modale">
       <form className="modale" onSubmit={soumettre}>
         <h2 id="titre-modale">{episode ? 'Modifier l’épisode' : 'Nouvel épisode'}</h2>
+        <p className="muet" style={{ margin: 0 }}>Les champs suivis d’un astérisque (*) sont obligatoires.</p>
         <div className="grille-2">
           <div className="champ">
             <label htmlFor="em">Émission *</label>
@@ -129,13 +132,13 @@ export default function EpisodeModal({ episode, invitesLies, emissions, invites,
             ))}
           </div>
         </fieldset>
-        {erreur && <div className="alerte" role="alert">{erreur}</div>}
+        {erreur && <div id="err-modale" className="alerte" role="alert">{erreur}</div>}
         <div className="actions">
           {episode && peutSupprimer && <button type="button" className="btn" onClick={supprimer} style={{ marginRight: 'auto', color: 'var(--alerte-texte)' }}>Supprimer</button>}
           <button type="button" className="btn" onClick={onFermer}>Annuler</button>
           <button type="submit" className="btn btn-primaire" disabled={envoi}>{envoi ? 'Enregistrement…' : 'Enregistrer'}</button>
         </div>
       </form>
-    </div>
+    </dialog>
   );
 }

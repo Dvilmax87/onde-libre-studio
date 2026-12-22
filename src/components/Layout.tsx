@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { useSession } from '../store/session';
 import { peut, ROLES } from '../lib/domaine';
@@ -33,8 +34,14 @@ export default function Layout() {
     { to: '/equipe', label: 'Équipe', visible: peut.gererEquipe(role), d: <><circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 20c0-3.3 2.5-5.8 5.5-5.8s5.5 2.5 5.5 5.8" /><circle cx="17" cy="9.5" r="2.4" /><path d="M16 14.4c2.7.3 4.6 2.6 4.6 5.6" /></> },
   ].filter(l => l.visible);
 
+  // Un titre de page par écran (RGAA 8.6)
+  const { pathname } = useLocation();
+  const page = liens.find(l => l.to === pathname)?.label;
+  useEffect(() => { document.title = `${page ? `${page} — ` : ''}Onde Libre Studio`; }, [page]);
+
   return (
     <div className="app">
+      <a className="evitement" href="#contenu">Aller au contenu principal</a>
       <nav className="nav" aria-label="Navigation principale">
         <div className="nav-marque"><Logo /><div><strong>ONDE LIBRE</strong><small>STUDIO</small></div></div>
         <div className="nav-liens">
@@ -44,11 +51,11 @@ export default function Layout() {
         </div>
         <div className="nav-pied">
           <strong style={{ fontSize: 14 }}>{profil?.nom || session?.user.email}</strong>
-          <span className="muet" style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase' }}>{role ? ROLES[role] : '—'}</span>
+          <span className="muet" style={{ fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase' }}>{role ? ROLES[role] : '—'}</span>
           <button className="btn" style={{ marginTop: 8, alignSelf: 'flex-start' }} onClick={deconnexion}>Se déconnecter</button>
         </div>
       </nav>
-      <main className="contenu"><Outlet /></main>
+      <main id="contenu" tabIndex={-1} className="contenu"><Outlet /></main>
     </div>
   );
 }

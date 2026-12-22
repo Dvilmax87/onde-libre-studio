@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useSession } from '../store/session';
 import { Logo } from '../components/Layout';
@@ -9,6 +9,7 @@ export default function Connexion() {
   const [mdp, setMdp] = useState('');
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
+  useEffect(() => { document.title = 'Connexion — Onde Libre Studio'; }, []);
 
   async function soumettre(e: FormEvent) {
     e.preventDefault();

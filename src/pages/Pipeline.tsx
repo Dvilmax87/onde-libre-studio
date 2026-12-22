@@ -6,6 +6,7 @@ import {
 } from '../lib/domaine';
 import type { Blocage, Diffusion, Emission, Enregistrement, Episode, Invite, StatutEpisode } from '../lib/domaine';
 import EpisodeModal from '../components/EpisodeModal';
+import { useDetailPleinEcran } from '../lib/accessibilite';
 import Enregistrements from '../components/Enregistrements';
 
 interface Liaison { episode_id: string; invite_id: string; }
@@ -38,6 +39,8 @@ export default function Pipeline() {
   const [fStatut, setFStatut] = useState<'tous' | StatutEpisode>('tous');
   const [selId, setSelId] = useState<string | null>(null);
   const [ouvert, setOuvert] = useState(false);
+  const refDetail = useDetailPleinEcran(ouvert, setOuvert);
+  const [annonce, setAnnonce] = useState('');
   const [modale, setModale] = useState<'creer' | 'editer' | null>(null);
 
   const charger = useCallback(async () => {
@@ -79,6 +82,7 @@ export default function Pipeline() {
     const r = await supabase.from('episodes').update({ statut }).eq('id', ep.id).select('id');
     if (r.error) return setErreur(messageErreur(r.error));
     if (!r.data?.length) return setErreur('Modification refusée : vous n’avez pas les droits sur cet épisode.');
+    setAnnonce(`« ${ep.titre} » est passé à l’étape ${LIB_STATUT_EPISODE[statut]}.`);
     charger();
   }
 
@@ -96,6 +100,8 @@ export default function Pipeline() {
         )}
       </header>
 
+      <div role="status" className={annonce ? 'statut-ok' : 'sr'}>{annonce}</div>
+
       <div className="barre-filtres">
         <label htmlFor="f-em" style={{ fontSize: 13, fontWeight: 600 }}>Émission</label>
         <select id="f-em" value={fEmission} onChange={e => setFEmission(e.target.value)}
@@ -103,14 +109,16 @@ export default function Pipeline() {
           <option value="tous">Toutes les émissions</option>
           {emissions.map(e => <option key={e.id} value={e.id}>{e.titre}</option>)}
         </select>
-        <span style={{ fontSize: 13, fontWeight: 600, marginLeft: 8 }}>Statut</span>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <fieldset className="groupe-filtres">
+          <legend>Filtrer par étape</legend>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {(['tous', ...STATUTS_EPISODE] as const).map(s => (
             <button key={s} className="pastille" aria-pressed={fStatut === s} onClick={() => setFStatut(s)}>
               {s === 'tous' ? 'Tous' : LIB_STATUT_EPISODE[s]}
             </button>
           ))}
-        </div>
+          </div>
+        </fieldset>
       </div>
 
       {erreur && <div className="alerte" role="alert">{erreur}</div>}
@@ -140,14 +148,15 @@ export default function Pipeline() {
                     const nbInv = invitesDe(ep.id).length;
                     return (
                       <article key={ep.id} className={`carte-ep ${ep.id === selId ? 'selection' : ''}`}>
-                        <button className="carte-ep-corps" onClick={() => { setSelId(ep.id); setOuvert(true); document.querySelector('.lateral')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}>
+                        <button className="carte-ep-corps" aria-current={ep.id === selId || undefined} onClick={() => { setSelId(ep.id); setOuvert(true); document.querySelector('.lateral')?.scrollIntoView({ block: 'nearest' }); }}>
+                          {ep.id === selId && <span className="badge-ouvert">Ouvert dans le détail</span>}
                           <span className="carte-ep-meta">
                             {nomEmission[ep.emission_id]}{ep.numero ? ` · n° ${ep.numero}` : ''}
                           </span>
                           <span style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.3 }}>{ep.titre}</span>
                           <Onde graine={ep.id} />
                           <span className="muet" style={{ fontSize: 12 }}>{nbInv === 0 ? 'Aucun invité' : `${nbInv} invité${nbInv > 1 ? 's' : ''}`}</span>
-                          <span className="muet" style={{ fontSize: 12 }}>Publication prévue : {fmtDate(ep.date_publication_prevue)}</span>
+                          <span className="muet" style={{ fontSize: 12 }}>Publication prévue : {ep.date_publication_prevue ? fmtDate(ep.date_publication_prevue) : 'non planifiée'}</span>
                         </button>
                         {bl.length > 0 && <span className="chip chip-blocage" style={{ alignSelf: 'flex-start', whiteSpace: 'normal' }}>Blocage · {bl[0].detail}{bl.length > 1 ? ` (+${bl.length - 1})` : ''}</span>}
                         {nxt && <button className="btn btn-doux" onClick={() => changerStatut(ep, nxt)}>Passer à « {LIB_STATUT_EPISODE[nxt]} » →</button>}
@@ -161,7 +170,7 @@ export default function Pipeline() {
           </div>
         </div>
 
-        <aside className={`lateral carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Détail de l’épisode">
+        <aside ref={refDetail} className={`lateral carte panneau detail ${ouvert ? 'ouvert' : ''}`} aria-label="Détail de l’épisode">
           <button className="btn retour" onClick={() => setOuvert(false)}>← Pipeline</button>
           {!sel && <p className="muet" style={{ margin: 0 }}>Sélectionnez un épisode pour voir son détail.</p>}
           {sel && (
