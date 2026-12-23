@@ -18,12 +18,12 @@ Critères : aucune barre de défilement horizontale sur la page ; aucune cible t
 
 Avant correction (375 px) : titre à 605 px du haut (menu empilé), défilement horizontal sur Émissions, Équipe et Pilotage.
 
-## 2. Grille manuelle — à remplir sur téléphone et tablette
+## 2. Grille manuelle — validée le 23/12/2026 sur téléphone et tablette, avec les 5 comptes
 
 | Rôle | Tâche | Téléphone | Tablette |
 |---|---|---|---|
-| Direction | Créer une émission, changer un statut, consulter le Pilotage, gérer l'Équipe | ☐ | ☐ |
-| Production | Créer un épisode, lier un invité, renseigner les dates clés | ☐ | ☐ |
-| Réalisation | Ouvrir un épisode, planifier une session, passer à « Monté » | ☐ | ☐ |
-| Diffusion | Synchroniser le flux, passer à « Publié » | ☐ | ☐ |
-| Partenariats | Créer une campagne, rattacher des épisodes | ☐ | ☐ |
+| Direction | Créer une émission, changer un statut, consulter le Pilotage, gérer l'Équipe | ✅ | ✅ |
+| Production | Créer un épisode, lier un invité, renseigner les dates clés | ✅ | ✅ |
+| Réalisation | Ouvrir un épisode, planifier une session, passer à « Monté » | ✅ | ✅ |
+| Diffusion | Synchroniser le flux, passer à « Publié » | ✅ | ✅ |
+| Partenariats | Créer une campagne, rattacher des épisodes | ✅ | ✅ |
