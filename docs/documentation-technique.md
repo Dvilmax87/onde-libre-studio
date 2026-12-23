@@ -32,15 +32,16 @@ Navigateur ──► Vercel (fichiers React compilés)
 agent.md                     Mémoire projet + journal des décisions (à lire en premier)
 vercel.json                  Build Vite, routage SPA, en-têtes de sécurité
 api/rss-sync.ts              Fonction serveur : synchronisation RSS (+ fonctions testées)
-tests/rss.test.ts            13 tests du connecteur RSS (npm test)
+tests/rss.test.ts            18 tests du connecteur RSS et de l'API Apple (npm test)
 supabase/migrations/*.sql    Historique du schéma, à appliquer dans l'ordre
 supabase/tests/cloisonnement_rls.sql   46 tests de sécurité rejouables
 src/
   main.tsx, App.tsx          Démarrage, garde d'authentification, routes
-  styles.css                 Charte (couleurs, composants)
+  styles.css                 Charte, responsive (≤ 760 px mobile, 761–1 100 px tablette), styles d'accessibilité
   lib/domaine.ts             Types, libellés, DROITS CÔTÉ INTERFACE (miroir du RLS)
   lib/supabase.ts            Client Supabase, traduction des erreurs en français
   lib/rss.ts                 Appel de la fonction RSS côté navigateur (ne lève jamais)
+  lib/accessibilite.ts       Fenêtres <dialog> natives (focus, Échap, erreurs reliées) et détail plein écran
   store/session.ts           Session, profil, rôle (Zustand)
   components/                Layout (menu par rôle), EpisodeModal, Enregistrements, ResultatSynchro
   pages/                     Connexion, Pipeline, Invites, Emissions, Campagnes, Pilotage, Equipe
@@ -160,3 +161,5 @@ Détail et justification : `choix-integration.md`.
 3. `supabase/tests/cloisonnement_rls.sql` : 46/46 `ok = true`.
 4. Supabase › Advisors › Security : aucune alerte nouvelle (2 attendues : `role_courant`, leaked passwords).
 5. Connexion avec un compte de chaque rôle : grille § 2 de `recette-securite.md`.
+6. Affichage en 375, 768 et 1 280 px : aucun défilement horizontal (`recette-responsive.md`).
+7. Parcours au clavier seul (Tab, Entrée, Échap) : lien d'évitement, fenêtres, messages d'erreur (RGAA 4.1.2, US-24).

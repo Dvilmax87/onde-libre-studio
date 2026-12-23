@@ -45,6 +45,7 @@ Chaque épisode avance en 5 étapes : **Idée → Invité confirmé → Enregist
 - **Voir le détail** : cliquez sur une carte. Le panneau de droite montre le résumé, les invités, les 7 dates clés, les diffusions et les sessions d'enregistrement.
 - **Faire avancer** : bouton **« Passer à … »** sur la carte, ou liste **Statut** dans le détail. Seules les étapes autorisées pour votre rôle sont proposées.
 - **Badge orange « Blocage »** : l'épisode demande votre attention (voir § 7).
+- **Sur téléphone ou tablette** : le menu devient une barre d'onglets en bas (téléphone) ou une colonne d'icônes (tablette). Le détail d'un épisode s'ouvre en plein écran ; bouton **« ← Pipeline »** pour revenir.
 
 ### Créer un épisode (Production, Direction)
 1. **+ Nouvel épisode**. Il faut qu'au moins une émission existe.
@@ -75,7 +76,7 @@ Un enregistrement « À réenregistrer » signale automatiquement l'épisode com
 - Un invité qui a participé à un épisode ne peut pas être supprimé : son historique est conservé.
 
 ## 6. Les émissions et la diffusion
-- **Direction** : **+ Nouvelle émission** (titre, thématique, type original ou de marque, statut : En projet / Active / En pause / Archivée, **URL du flux RSS**).
+- **Direction** : **+ Nouvelle émission** (titre, thématique, type original ou de marque, statut : En projet / Active / En pause / Archivée, **lien Apple Podcasts ou URL du flux RSS**). Bouton **Supprimer** dans la fenêtre d'une émission : refusé tant qu'elle contient des épisodes ; pour la retirer sans rien perdre, passez-la en « Archivée ».
 - **Direction et Diffusion** : bouton **Synchroniser le flux**. L'application lit le flux et remplit la section **Diffusions** de chaque épisode dont le titre correspond : date de publication, durée, lien d'écoute.
 
 | Message affiché | Ce qu'il faut faire |
@@ -118,6 +119,7 @@ Vous ne pouvez pas modifier votre propre rôle, ce qui évite de perdre l'accès
 ---
 
 ## Questions fréquentes
+- **Utiliser l'application au clavier** : Tab pour avancer, Entrée pour valider, Échap pour fermer une fenêtre. La première touche Tab propose « Aller au contenu principal ».
 - **Je ne vois pas un bouton qu'un collègue voit.** Vos rôles sont différents. Voir le tableau du § 2.
 - **« Action non autorisée pour votre rôle »** : l'action dépasse votre périmètre. La base de données protège les données même si l'écran le permettait.
 - **Un épisode publié a disparu de mes actions** : un épisode « Publié » ne peut plus être modifié par la Réalisation ni par la Diffusion.
